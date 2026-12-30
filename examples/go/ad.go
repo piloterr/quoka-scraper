@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrraeder/mountain-bikes-bmx-raeder-rennraeder/anzeige/gravelbike-scott/49fh7h091d547i8317d7g11i3e702dd2.html")
+	params.Set("query", "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/wassersport/boote/motorboote/anzeige/motorboot-sloep-schaluppe-konsolenboot-mit-15-ps-motor/74e9d4633d127374ee10f5dd5e63g630.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/quoka/ad?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

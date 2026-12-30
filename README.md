@@ -1,21 +1,21 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Quoka Scraper API by Piloterr – scrape Quoka data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=quoka-scraper"><img src="images/banner.png" alt="Quoka Scraper API by Piloterr – scrape Quoka data as JSON" width="100%"></a>
 </p>
 
 # Quoka Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Quoka Scraper API** lets you extract public data from Quoka as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Quoka Ad API** — Read one Quoka ad, including its price, location, date, description, images, and seller.
+- **Quoka Ad API** — Read one Quoka classified ad with its price, location, posting date, description, photos and seller profile.
 - **Quoka Search API** — List Quoka classifieds for a keyword or a search URL, with price, location, and the date the card shows.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Quoka Ad API](#quoka-ad-api) | `/v2/quoka/ad` | 100 | Read one Quoka ad, including its price, location, date, description, images, and seller. |
+| [Quoka Ad API](#quoka-ad-api) | `/v2/quoka/ad` | 100 | Read one Quoka classified ad with its price, location, posting date, description, photos and seller profile. |
 | [Quoka Search API](#quoka-search-api) | `/v2/quoka/search` | 100 | List Quoka classifieds for a keyword or a search URL, with price, location, and the date the card shows. |
 
 ## Table of contents
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Quoka Ad API
 
-Read one Quoka ad, including its price, location, date, description, images, and seller.
+Read one Quoka classified ad with its price, location, posting date, description, photos and seller profile.
 
 `GET | POST https://api.piloterr.com/v2/quoka/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Quoka ad, including its price, location, date, description, images, and
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Quoka ad URL. |
+| `query` | string | ✅ | URL of a quoka.de ad page. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/quoka/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrraeder/mountain-bikes-bmx-raeder-rennraeder/anzeige/gravelbike-scott/49fh7h091d547i8317d7g11i3e702dd2.html",
+        "query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/wassersport/boote/motorboote/anzeige/motorboot-sloep-schaluppe-konsolenboot-mit-15-ps-motor/74e9d4633d127374ee10f5dd5e63g630.html",
     },
     timeout=120,
 )
@@ -94,17 +94,14 @@ type QuokaAd = {
   };
   location?: string;
   posted_at?: string;
-  attributes?: {
-    name?: string;
-    value?: string;
-  }[];
+  attributes?: unknown[];
   categories?: string[];
   description?: string;
   price_display?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrraeder/mountain-bikes-bmx-raeder-rennraeder/anzeige/gravelbike-scott/49fh7h091d547i8317d7g11i3e702dd2.html",
+  "query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/wassersport/boote/motorboote/anzeige/motorboot-sloep-schaluppe-konsolenboot-mit-15-ps-motor/74e9d4633d127374ee10f5dd5e63g630.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/quoka/ad?${params}`, {
@@ -125,7 +122,7 @@ POST https://api.piloterr.com/v2/quoka/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrraeder/mountain-bikes-bmx-raeder-rennraeder/anzeige/gravelbike-scott/49fh7h091d547i8317d7g11i3e702dd2.html"}
+{"query": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/wassersport/boote/motorboote/anzeige/motorboot-sloep-schaluppe-konsolenboot-mit-15-ps-motor/74e9d4633d127374ee10f5dd5e63g630.html"}
 ```
 </details>
 
@@ -135,33 +132,28 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "49fh7h091d547i8317d7g11i3e702dd2",
-  "url": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrraeder/mountain-bikes-bmx-raeder-rennraeder/anzeige/gravelbike-scott/49fh7…",
-  "name": "Gravelbike Scott",
-  "image": "https://s3.quoka.de/quoka/extralarge/20261212/2206/dbd7e2e2eee5268b989316304c9a6a13.webp",
-  "price": 2200,
+  "id": "74e9d4633d127374ee10f5dd5e63g630",
+  "url": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/wassersport/boote/motorboote/anzeige/motorboot-sloep-schaluppe-konsolenboot-mi…",
+  "name": "Motorboot Sloep Schaluppe Konsolenboot mit 15 PS Motor",
+  "image": "https://s3.quoka.de/quoka/extralarge/20260520/1742/4c86923b061f8c349097a95424cd3789.webp",
+  "price": 12999,
   "images": [
-    "https://s3.quoka.de/quoka/extralarge/20261212/2206/dbd7e2e2eee5268b989316304c9a6a13.webp",
-    "https://s3.quoka.de/quoka/top/20261212/2206/39e68820fc8a45b9b3e8d33bab2c4e37.webp"
+    "https://s3.quoka.de/quoka/extralarge/20260520/1742/4c86923b061f8c349097a95424cd3789.webp",
+    "https://s3.quoka.de/quoka/top/20260520/1742/c183fc2652e752cf72e8f2cf7adcf871.webp"
   ],
   "seller": {
     "url": "example",
     "name": "example"
   },
-  "location": "67059 Ludwigshafen, Rheinland-Pfalz",
-  "posted_at": "2026-12-13T11:08:00",
-  "attributes": [
-    {
-      "name": "Übergabe",
-      "value": "Abholung"
-    }
-  ],
+  "location": "16515 Oranienburg, Brandenburg",
+  "posted_at": "2026-12-28T13:59:00",
+  "attributes": [],
   "categories": [
     "Anzeigen",
     "Sport & Wellness"
   ],
-  "description": "ich biete hier mein Scott Addict Gravel in Größe S zum Verkauf an.\nDas Fahrrad wurde im Winter 2025 gekauft. Hat maximal vier Ausfahrten …",
-  "price_display": "2 200 EUR"
+  "description": "Hier im Messe Angeboot\nBoot mit 15 PS Motor E-Start\nLänge 485 cm\nBreite 185 cm\nTiefgang 25 cm …",
+  "price_display": "12 999 EUR"
 }
 ```
 
@@ -169,23 +161,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `seller` | object |  |
+| `id` | string | Ad identifier from its URL |
+| `url` | string | Canonical ad URL |
+| `name` | string | Ad title |
+| `image` | string | First photo URL |
+| `price` | integer | Numeric price, or null |
+| `images` | string[] | Photo URLs |
+| `seller` | object | Seller name and profile url, or null |
 | `seller.url` | string |  |
 | `seller.name` | string |  |
-| `location` | string |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
-| `attributes[].name` | string |  |
-| `attributes[].value` | string |  |
-| `categories` | string[] |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `location` | string | Postal code, town and region |
+| `posted_at` | string | Posting date, or the label the page shows |
+| `attributes` | any[] | Listed properties, each with name and value |
+| `categories` | string[] | Breadcrumb categories |
+| `description` | string | Ad text |
+| `price_display` | string | Price label printed on the page |
 
 ## Quoka Search API
 
@@ -197,7 +187,7 @@ List Quoka classifieds for a keyword or a search URL, with price, location, and 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Quoka search URL. |
+| `query` | string | ✅ | Keyword or a quoka.de search URL. |
 
 ### Python example
 
@@ -235,8 +225,8 @@ type QuokaSearch = {
     description?: string;
     image_count?: number;
     price_display?: string;
-    previous_price?: unknown;
-    previous_price_display?: unknown;
+    previous_price?: number;
+    previous_price_display?: string;
   }[];
   pagination?: {
     next?: string;
@@ -281,16 +271,30 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "282956913",
-      "url": "https://www.quoka.de/anzeigen/auto-motorrad/zubehoer-tuning-sonstiges/fahrrad-dachgepaecktraeger-dachboxen/dachgepaecktraeger/anzeige/2-e…",
-      "name": "2-er Set Dachgepäckträger AUTOMAXI (Regenrinne)",
-      "image": "https://s3.quoka.de/quoka/top/20230807/0838/490aac876ec8f702abc92f0e4f636935.jpg",
-      "price": 50,
-      "location": "63526 Erlensee, Hessen",
-      "posted_at": "heute 11:26",
-      "description": "2-er Set Dachgepäckträger AUTOMAXI (Regenrinne) schwarz, sehr stabil, stufenlos verstellbar bis 148 cm Breite; gebraucht, guter Zustand",
-      "image_count": 3,
-      "price_display": "50 EUR",
+      "id": "318584524",
+      "url": "https://www.quoka.de/anzeigen/auto-motorrad/zubehoer-tuning-sonstiges/fahrrad-dachgepaecktraeger-dachboxen/anzeige/orig-mb-alu-grundtrage…",
+      "name": "Orig. MB Alu-Grundträger für GLE, GLC 350",
+      "image": "https://s3.quoka.de/quoka/top/20230904/1702/60ef3ee6974c6e0a17404e5a643de6b1.jpg",
+      "price": 260,
+      "location": "68623 Lampertheim, Hessen",
+      "posted_at": "heute 20:13",
+      "description": "silberfarben schwarz,abschließbar, Schnellspannbefestigung, Montage ohne Werkzeug (Fahrzeuge ohne Dachreeling), Aerodynamisches,geräuscho…",
+      "image_count": 5,
+      "price_display": "260.0 EUR",
+      "previous_price": 280,
+      "previous_price_display": "280.0 EUR"
+    },
+    {
+      "id": "18g8ie7d38ge72i6e3f082d5hgeg456e",
+      "url": "https://www.quoka.de/anzeigen/sport-wellness/sport-fitness/fahrradzubehoer-teile/anzeige/fahrrad-lenkertasche/18g8ie7d38ge72i6e3f082d5hge…",
+      "name": "Fahrrad-Lenkertasche",
+      "image": "https://s3.quoka.de/quoka/top/20261203/1436/5ac37672ac2b9d857719fcbb3a0a901c.webp",
+      "price": 0,
+      "location": "85419 Mauern, Bayern",
+      "posted_at": "heute 20:42",
+      "description": "Eine Fahrrad-Lenkertasche, auch als Umhängetasche zu nutzen, noch neu und original verpackt, ist zu verschenken. Versand möglich, dann bi…",
+      "image_count": 1,
+      "price_display": "zu verschenken",
       "previous_price": null,
       "previous_price_display": null
     }
@@ -298,9 +302,9 @@ Example response from the API reference, abridged — real values depend on the 
   "pagination": {
     "next": "https://www.quoka.de/anzeigen?q=fahrrad&pag=2",
     "page": 1,
-    "per_page": 20,
-    "total_pages": 186,
-    "total_results": 3703
+    "per_page": 21,
+    "total_pages": 100,
+    "total_results": 3560
   }
 }
 ```
@@ -309,7 +313,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads on the page: id, name, url, price, price_display, previous_price, previous_price_display, location, posted_at, description, image and image_count. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -320,9 +324,9 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].description` | string |  |
 | `results[].image_count` | integer |  |
 | `results[].price_display` | string |  |
-| `results[].previous_price` | null |  |
-| `results[].previous_price_display` | null |  |
-| `pagination` | object |  |
+| `results[].previous_price` | integer |  |
+| `results[].previous_price_display` | string |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -356,7 +360,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Quoka plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Quoka plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -372,7 +376,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/quoka/ad` **100**, `/v2/quoka/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/quoka/ad` **100**, `/v2/quoka/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper) for plans.
 
 ### What data does the Quoka API return?
 
@@ -400,31 +404,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=quoka-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=quoka-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=quoka-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Quoka is a trademark of its respective owner. This repository is not affiliated with or endorsed by Quoka. Examples are released under the MIT license.</sub>
